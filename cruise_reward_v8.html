@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나현명씨의 크루즈 직구 여정</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --navy: #0a1628;
+  --navy2: #0d2040;
+  --navy3: #112a55;
+  --gold: #c9a84c;
+  --gold2: #f0d080;
+  --gold3: #ffe566;
+  --teal: #2ab8d4;
+  --teal2: #1a8bbf;
+  --green: #2ecc71;
+  --green2: #16a34a;
+  --red: #e05555;
+  --glass: rgba(255,255,255,0.06);
+  --glass2: rgba(255,255,255,0.10);
+  --glass3: rgba(255,255,255,0.15);
+  --border: rgba(255,255,255,0.12);
+  --border2: rgba(201,168,76,0.35);
+  --text: #ffffff;
+  --text2: rgba(255,255,255,0.7);
+  --text3: rgba(255,255,255,0.45);
+}
+
+html, body {
+  background: var(--navy);
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 0 0 80px;
+  position: relative;
+}
+
+/* ─── 배경 효과 ─── */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-orb-1 { width: 300px; height: 300px; background: rgba(42,184,212,0.12); top: -80px; left: -80px; }
+.bg-orb-2 { width: 250px; height: 250px; background: rgba(201,168,76,0.10); top: 40vh; right: -80px; }
+.bg-orb-3 { width: 280px; height: 280px; background: rgba(42,184,212,0.08); top: 80vh; left: -60px; }
+
+.inner { padding: 0 16px; position: relative; z-index: 1; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  padding: 56px 20px 48px;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0d2856 0%, var(--navy) 100%);
+  z-index: 0;
+}
+.hero-wave {
+  position: absolute; bottom: -2px; left: 0; right: 0;
+  height: 60px; z-index: 1;
+}
+.hero-content { position: relative; z-index: 2; }
+
+.hero-ship {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 16px;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 8px 24px rgba(42,184,212,0.4));
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid var(--border2);
+  color: var(--gold2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  padding: 5px 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', 'Noto Sans KR', serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+.hero h1 em {
+  color: var(--gold2);
+  font-style: normal;
+  display: inline-block;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(46,204,113,0.2), rgba(46,204,113,0.08));
+  border: 1px solid rgba(46,204,113,0.3);
+  border-radius: 12px;
+  padding: 10px 18px;
+  margin: 14px 0 6px;
+}
+.hero-badge .txt { font-size: 13px; font-weight: 700; color: #4aea8a; }
+.hero-sub { font-size: 12px; color: var(--text3); }
+
+/* ─── 면책 배너 ─── */
+.disclaimer {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 16px 20px;
+  font-size: 11px;
+  color: var(--text3);
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.disclaimer strong { color: var(--teal); }
+
+/* ─── ROI 배너 ─── */
+.roi-banner {
+  margin: 0 16px 10px;
+  background: linear-gradient(135deg, rgba(13,32,64,0.9), rgba(17,42,85,0.9));
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 24px 20px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+.roi-banner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 180px; height: 180px;
+  background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.roi-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.roi-row { display: flex; align-items: center; gap: 10px; }
+.roi-side { flex: 1; }
+.roi-side.right { text-align: right; }
+.roi-lbl { font-size: 10px; font-weight: 700; margin-bottom: 4px; }
+.roi-lbl.red { color: #ff8a8a; }
+.roi-lbl.green { color: #4aea8a; }
+.roi-big { font-size: 32px; font-weight: 900; line-height: 1; }
+.roi-big.red { color: #ff8a8a; }
+.roi-big.green { color: var(--gold2); }
+.roi-arrow { text-align: center; flex-shrink: 0; }
+.roi-arr { font-size: 22px; color: var(--teal); }
+.roi-pct {
+  display: inline-block;
+  background: linear-gradient(135deg, #16a34a, #0d7a32);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  margin-top: 5px;
+}
+
+.result-banner {
+  margin: 0 16px 6px;
+  background: linear-gradient(135deg, rgba(46,204,113,0.12), rgba(46,204,113,0.05));
+  border: 1px solid rgba(46,204,113,0.3);
+  border-radius: 14px;
+  padding: 14px 18px;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.result-banner .main { font-size: 13px; font-weight: 900; color: #4aea8a; margin-bottom: 3px; }
+.result-banner .sub { font-size: 11px; color: rgba(78,234,138,0.7); }
+
+/* ─── QUOTE ─── */
+.quote-box {
+  margin: 0 16px 8px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 14px 14px 0;
+  padding: 16px 18px;
+  position: relative; z-index: 1;
+}
+.quote-box .q { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.7; }
+.quote-box .q em { color: var(--gold2); font-style: normal; }
+.quote-box .name { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+/* ─── SECTION HEADER ─── */
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 40px 16px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--teal);
+  text-transform: uppercase;
+  position: relative; z-index: 1;
+}
+.sec .n {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal2), var(--teal));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(42,184,212,0.35);
+}
+.sec::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(42,184,212,0.4), transparent);
+}
+
+/* ─── CARD ─── */
+.card {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  position: relative; z-index: 1;
+}
+
+/* ─── REWARD STRUCTURE ─── */
+.rs-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.rs-row:last-of-type { border-bottom: none; padding-bottom: 0; }
+.rs-row:first-child { padding-top: 0; }
+.rs-ic { font-size: 26px; width: 36px; flex-shrink: 0; text-align: center; }
+.rs-body { flex: 1; }
+.rs-lbl { font-size: 11px; color: var(--text3); margin-bottom: 2px; }
+.rs-val { font-size: 18px; font-weight: 900; color: var(--text); }
+.rs-note { font-size: 11px; color: var(--text3); text-align: right; }
+.rs-tip {
+  margin-top: 14px; padding: 14px 16px;
+  background: rgba(42,184,212,0.08);
+  border-left: 3px solid var(--teal);
+  border-radius: 8px;
+  font-size: 13px; color: var(--text2); line-height: 1.7;
+}
+.rs-tip strong { color: var(--teal); }
+
+/* ─── MONTH ROWS ─── */
+.month-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.month-row:last-child { border-bottom: none; padding-bottom: 0; }
+.month-row:first-child { padding-top: 0; }
+.dot-col { width: 24px; display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.mdot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px rgba(42,184,212,0.5);
+  flex-shrink: 0;
+}
+.mdot.coral { background: #ff7777; box-shadow: 0 0 8px rgba(255,119,119,0.5); }
+.mdot.gold  { background: var(--gold); box-shadow: 0 0 8px rgba(201,168,76,0.6); }
+.mline { width: 1px; background: var(--border); min-height: 14px; flex: 1; margin-top: 4px; }
+.month-info { flex: 1; }
+.m-num { font-size: 11px; color: var(--text3); margin-bottom: 2px; }
+.m-paid { font-size: 14px; font-weight: 700; color: var(--text); }
+.mbadge {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  padding: 2px 7px; border-radius: 8px;
+  margin-left: 5px; vertical-align: middle;
+}
+.mbadge-coral { background: rgba(255,119,119,0.15); color: #ff9999; border: 1px solid rgba(255,119,119,0.3); }
+.mbadge-gold  { background: rgba(201,168,76,0.15); color: var(--gold2); border: 1px solid var(--border2); }
+.m-reward-col { text-align: right; flex-shrink: 0; }
+.m-rlbl { font-size: 10px; color: var(--text3); }
+.m-rval { font-size: 20px; font-weight: 900; color: var(--gold); }
+.m-rval.teal { color: var(--teal); }
+
+/* ─── BAR CHART ─── */
+.cum-title { font-size: 10px; color: var(--text3); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bar-mo { font-size: 11px; color: var(--text3); width: 38px; text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 28px; background: rgba(255,255,255,0.05); border-radius: 7px; overflow: hidden; }
+.bar-fill {
+  height: 100%; border-radius: 7px;
+  background: linear-gradient(90deg, var(--teal2), var(--teal));
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 9px; font-size: 10px; font-weight: 700; color: #fff;
+  transition: width 0.8s ease;
+}
+.bar-fill.last { background: linear-gradient(90deg, var(--teal2), var(--gold)); }
+.bar-right { text-align: right; flex-shrink: 0; width: 70px; }
+.bar-usd { font-size: 12px; font-weight: 700; color: var(--text); }
+
+/* ─── COMPARISON ─── */
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  margin: 0 16px 12px;
+  position: relative; z-index: 1;
+}
+.cmp-card {
+  border-radius: 18px; padding: 18px 14px;
+  border: 1px solid var(--border);
+  background: var(--glass);
+}
+.cmp-card.good {
+  border-color: rgba(42,184,212,0.4);
+  background: rgba(42,184,212,0.06);
+  box-shadow: 0 4px 20px rgba(42,184,212,0.12);
+}
+.cmp-ic { font-size: 20px; margin-bottom: 8px; }
+.cmp-title { font-size: 12px; font-weight: 900; margin-bottom: 10px; }
+.cmp-title.dim { color: rgba(255,255,255,0.45); }
+.cmp-title.bright { color: var(--teal); }
+.cmp-line { font-size: 11px; color: var(--text3); line-height: 2; }
+.cmp-foot-txt { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 10px; color: var(--text3); line-height: 1.6; }
+.cmp-foot-txt.hl { color: var(--teal); font-weight: 700; }
+
+.why-box {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px;
+  position: relative; z-index: 1;
+}
+.why-title { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+.why-body { font-size: 13px; color: var(--text2); line-height: 1.8; }
+.why-note { margin-top: 12px; background: rgba(42,184,212,0.08); border-radius: 10px; padding: 12px 14px; font-size: 12px; color: var(--text2); line-height: 1.7; }
+.why-note strong { color: var(--teal); }
+
+.choice-box {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px;
+  position: relative; z-index: 1;
+}
+.choice-title { font-size: 13px; font-weight: 900; color: var(--text); margin-bottom: 14px; text-align: center; }
+.choice-item { border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; font-size: 13px; line-height: 1.5; }
+.choice-item:last-child { margin-bottom: 0; }
+.choice-item.dim { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text3); }
+.choice-item.hl { background: rgba(42,184,212,0.08); border: 1px solid rgba(42,184,212,0.3); color: var(--text2); }
+.choice-item .sub { font-size: 11px; margin-top: 3px; }
+.choice-item.dim .sub { color: rgba(255,255,255,0.3); }
+.choice-item.hl .sub { color: var(--teal); }
+
+.ref-box {
+  margin: 0 16px 4px;
+  background: rgba(201,168,76,0.06);
+  border: 1px solid var(--border2);
+  border-radius: 16px; padding: 20px;
+  position: relative; z-index: 1;
+}
+.ref-title { font-size: 11px; font-weight: 700; color: var(--gold); letter-spacing: 1px; margin-bottom: 12px; }
+.ref-line { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 2; }
+.ref-line strong { color: var(--gold2); }
+.ref-note { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border2); font-size: 10px; color: rgba(201,168,76,0.5); line-height: 1.6; }
+
+/* ─── BOOKING ─── */
+.bk-card {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative; z-index: 1;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+}
+.bk-top {
+  background: linear-gradient(135deg, #0d2856, #1a4a8a);
+  padding: 20px;
+  position: relative; overflow: hidden;
+}
+.bk-top::before {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 140px; height: 140px;
+  background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+}
+.bk-name { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 4px; position: relative; }
+.bk-sub { font-size: 12px; color: rgba(255,255,255,0.65); position: relative; }
+.bk-method-label {
+  font-size: 10px; font-weight: 700; color: var(--teal);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin: 18px 20px 14px; display: block;
+}
+.method-box { margin: 0 14px 10px; border-radius: 14px; padding: 16px; }
+.method-box.m1 { background: rgba(42,184,212,0.08); border: 1px solid rgba(42,184,212,0.25); }
+.method-box.m2 { background: rgba(201,168,76,0.06); border: 1px solid var(--border2); }
+.method-box.m3 { background: rgba(46,204,113,0.06); border: 1px solid rgba(46,204,113,0.25); }
+.method-tag {
+  display: inline-block; font-size: 9px; font-weight: 900;
+  padding: 3px 10px; border-radius: 20px; margin-bottom: 8px;
+}
+.tag-teal { background: var(--teal); color: #fff; }
+.tag-gold { background: var(--gold); color: #0a1628; }
+.tag-green { background: var(--green2); color: #fff; }
+.method-title { font-size: 13px; font-weight: 900; margin-bottom: 6px; }
+.method-title.teal { color: var(--teal); }
+.method-title.gold { color: var(--gold2); }
+.method-title.green { color: #4aea8a; }
+.method-body { font-size: 12px; color: var(--text2); line-height: 1.7; }
+.method-note {
+  margin-top: 10px; border-radius: 8px; padding: 10px 12px;
+  font-size: 11px; line-height: 1.8;
+}
+.note-teal { background: rgba(42,184,212,0.1); color: rgba(42,184,212,0.9); }
+.note-gold { background: rgba(201,168,76,0.1); color: var(--gold2); }
+.note-green { background: rgba(46,204,113,0.1); color: #4aea8a; }
+
+.bk-total {
+  margin: 4px 14px 14px;
+  background: linear-gradient(135deg, rgba(46,204,113,0.12), rgba(46,204,113,0.04));
+  border: 1px solid rgba(46,204,113,0.3);
+  border-radius: 14px; padding: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.bk-total .lbl { font-size: 12px; color: rgba(78,234,138,0.8); margin-bottom: 3px; }
+.bk-total .sub { font-size: 11px; color: rgba(78,234,138,0.5); }
+.bk-total .sub2 { font-size: 10px; color: rgba(78,234,138,0.4); margin-top: 2px; }
+.bk-total .amt-zero {
+  font-size: 40px; font-weight: 900; color: #4aea8a; line-height: 1;
+}
+.bk-total .amt-note { font-size: 10px; color: rgba(78,234,138,0.6); font-weight: 700; }
+
+/* ─── REMAINING ─── */
+.rem-hi {
+  margin: 0 16px 10px;
+  background: linear-gradient(135deg, rgba(42,184,212,0.12), rgba(42,184,212,0.04));
+  border: 1px solid rgba(42,184,212,0.3);
+  border-radius: 20px; padding: 20px;
+  display: flex; align-items: center; gap: 16px;
+  position: relative; z-index: 1;
+}
+.rem-hi .ic { font-size: 38px; flex-shrink: 0; filter: drop-shadow(0 4px 12px rgba(42,184,212,0.4)); }
+.rem-hi .lbl { font-size: 10px; color: var(--teal); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+.rem-hi .val { font-size: 28px; font-weight: 900; color: var(--teal); line-height: 1; }
+.rem-hi .val-sub { font-size: 11px; color: rgba(42,184,212,0.6); margin-top: 3px; }
+.rem-hi .desc { font-size: 12px; color: var(--text2); margin-top: 5px; line-height: 1.5; }
+
+.use-item {
+  margin: 0 16px 8px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  position: relative; z-index: 1;
+  transition: border-color 0.2s;
+}
+.use-item .ic { font-size: 20px; flex-shrink: 0; }
+.use-item .main { font-size: 13px; font-weight: 700; color: var(--text); }
+.use-item .sub  { font-size: 11px; color: var(--text3); }
+
+/* ─── ADVANTAGES ─── */
+.adv-card {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative; z-index: 1;
+}
+.adv-head {
+  background: linear-gradient(135deg, rgba(13,40,86,0.9), rgba(26,75,138,0.9));
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.adv-head-title { font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 3px; }
+.adv-head-sub { font-size: 11px; color: var(--text3); }
+.adv-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.adv-item:last-child { border-bottom: none; }
+.adv-ic { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.adv-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.adv-desc { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+/* ─── STEPS ─── */
+.steps-card {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 14px 20px;
+  position: relative; z-index: 1;
+}
+.step-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.step-item:last-child { border-bottom: none; padding-bottom: 0; }
+.step-item:first-child { padding-top: 0; }
+.step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+.step-num {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal2), var(--teal));
+  color: #fff; font-size: 14px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px rgba(42,184,212,0.4);
+}
+.step-vline { width: 1px; background: var(--border); flex: 1; min-height: 20px; margin-top: 5px; }
+.step-body { flex: 1; padding-top: 5px; }
+.step-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.step-desc { font-size: 12px; color: var(--text3); line-height: 1.6; }
+
+/* ─── CTA ─── */
+.cta-card {
+  margin: 0 16px 12px;
+  background: linear-gradient(135deg, #0d2856, #1a4a8a);
+  border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 22px; padding: 28px 22px;
+  text-align: center;
+  position: relative; overflow: hidden;
+  z-index: 1;
+}
+.cta-card::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+}
+.cta-label { font-size: 10px; color: var(--gold); letter-spacing: 2.5px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; position: relative; }
+.cta-title { font-size: 16px; font-weight: 900; color: #fff; margin-bottom: 6px; position: relative; }
+.cta-desc { font-size: 13px; color: var(--text2); margin-bottom: 22px; line-height: 1.6; position: relative; }
+.cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold), #e8b83a);
+  color: #0a1628; font-size: 15px; font-weight: 900;
+  padding: 15px 36px; border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 6px 24px rgba(201,168,76,0.4);
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,168,76,0.5); }
+.cta-url { font-size: 10px; color: var(--text3); margin-top: 10px; position: relative; }
+
+/* ─── CALC ─── */
+.calc-card {
+  margin: 0 16px 12px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 22px; padding: 22px;
+  position: relative; z-index: 1;
+}
+.calc-head { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.calc-sub { font-size: 12px; color: var(--text3); margin-bottom: 18px; }
+.calc-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.calc-input-box { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.calc-input-label { font-size: 10px; color: var(--text3); font-weight: 700; margin-bottom: 6px; }
+.calc-input-row { display: flex; align-items: center; gap: 4px; }
+.calc-input-prefix { font-size: 12px; color: var(--text); font-weight: 700; }
+.calc-input-suffix { font-size: 12px; color: var(--text); font-weight: 700; }
+input.calc-field {
+  font-size: 16px; font-weight: 900; color: var(--teal);
+  background: transparent; border: none; outline: none;
+  width: 100%; font-family: 'Noto Sans KR', sans-serif;
+}
+.calc-section-title { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+.calc-section-title.red { color: #ff8a8a; }
+.calc-section-title.teal { color: var(--teal); }
+.calc-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.calc-row:last-child { border-bottom: none; }
+.calc-row-label { font-size: 13px; color: var(--text2); }
+.calc-row-right { display: flex; align-items: center; gap: 6px; }
+.calc-prefix { font-size: 12px; color: var(--text3); }
+.calc-row-input {
+  width: 85px; font-size: 13px; font-weight: 700;
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 8px; text-align: right;
+  color: var(--text); outline: none; font-family: 'Noto Sans KR', sans-serif;
+}
+.calc-row-input.red { color: #ff8a8a; border-color: rgba(255,119,119,0.3); background: rgba(255,119,119,0.05); }
+.calc-row-input.teal { color: var(--teal); border-color: rgba(42,184,212,0.3); background: rgba(42,184,212,0.05); }
+.calc-krw { font-size: 10px; color: var(--text3); width: 68px; text-align: right; }
+.calc-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border-radius: 12px; margin-top: 10px;
+}
+.calc-total.red { background: rgba(255,119,119,0.07); border: 1px solid rgba(255,119,119,0.2); }
+.calc-total.teal { background: rgba(42,184,212,0.07); border: 1px solid rgba(42,184,212,0.25); }
+.calc-total-label { font-size: 12px; font-weight: 700; }
+.calc-total-label.red { color: #ff8a8a; }
+.calc-total-label.teal { color: var(--teal); }
+.calc-total-right { text-align: right; }
+.calc-total-usd { font-size: 18px; font-weight: 900; }
+.calc-total-usd.red { color: #ff8a8a; }
+.calc-total-usd.teal { color: var(--teal); }
+.calc-total-krw { font-size: 11px; }
+.calc-total-krw.red { color: rgba(255,138,138,0.6); }
+.calc-total-krw.teal { color: rgba(42,184,212,0.6); }
+.calc-per-day { font-size: 10px; color: rgba(42,184,212,0.5); margin-top: 2px; }
+
+.calc-divider { text-align: center; font-size: 20px; margin: 4px 0 18px; color: var(--teal); }
+
+.highlight-banner {
+  background: linear-gradient(135deg, #0d2856, #1a4080);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 18px; padding: 20px; margin: 0 0 14px;
+  text-align: center;
+}
+.highlight-label { font-size: 10px; color: var(--text3); letter-spacing: 1.5px; margin-bottom: 6px; }
+.highlight-val { font-size: 38px; font-weight: 900; color: var(--gold3); line-height: 1; }
+.highlight-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.highlight-compare { font-size: 11px; color: var(--text3); margin-top: 5px; }
+
+.save-banner {
+  background: linear-gradient(135deg, rgba(46,204,113,0.12), rgba(46,204,113,0.04));
+  border: 1px solid rgba(46,204,113,0.3);
+  border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+}
+.save-title { font-size: 10px; font-weight: 700; color: #4aea8a; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+.save-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.save-label { font-size: 12px; color: rgba(78,234,138,0.7); }
+.save-val { font-size: 22px; font-weight: 900; color: #4aea8a; }
+.save-pct { font-size: 11px; color: rgba(78,234,138,0.5); margin-top: 2px; }
+.calc-note { font-size: 10px; color: var(--text3); text-align: center; }
+
+/* ─── FOOTER ─── */
+.footer-note {
+  margin: 20px 16px 0;
+  padding: 14px 16px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 11px; color: var(--text3); line-height: 1.7; text-align: center;
+  position: relative; z-index: 1;
+}
+.footer-note strong { color: var(--teal); }
+
+/* ─── HOOK BOX ─── */
+.hook-box {
+  margin: 0 16px 14px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 20px;
+  position: relative; z-index: 1;
+}
+.hook-line { font-size: 13px; color: var(--text2); line-height: 2; margin-bottom: 14px; }
+.hook-line strong { color: var(--text); }
+.hook-line .hl { color: var(--teal); font-weight: 700; }
+.hook-bottom { font-size: 13px; font-weight: 700; color: var(--text); border-top: 1px solid var(--border); padding-top: 12px; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- 배경 오브 -->
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<div class="wrap">
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-wave" viewBox="0 0 540 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C135,70 405,10 540,40 L540,60 L0,60 Z" fill="#0a1628"/>
+  </svg>
+  <div class="hero-content">
+    <span class="hero-ship">🛳️</span>
+    <div class="hero-tag">✅ 이해를 돕기 위한 예상 플랜</div>
+    <h1>매달 <em>$250</em>으로<br>둘이서 떠나는<br>크루즈를 예약했습니다</h1>
+    <div class="hero-badge">
+      <span>💡</span>
+      <span class="txt">5개월 뒤, 나현명 씨는 지중해 크루즈를 예약했습니다</span>
+    </div>
+    <p class="hero-sub">$1,500 냈더니 $2,800이 돌아왔습니다</p>
+  </div>
+</div>
+
+<!-- 면책 -->
+<div class="disclaimer fade-in">
+  <strong>※ 이해를 돕기 위한 예상 플랜입니다.</strong> 실제 리워드 및 예약 조건은 플랫폼 정책에 따라 다를 수 있습니다.
+</div>
+
+<!-- ═══ ROI 배너 ═══ -->
+<div class="roi-banner fade-in">
+  <div class="roi-title">💰 5개월 멤버십 예상 플랜</div>
+  <div class="roi-row">
+    <div class="roi-side">
+      <div class="roi-lbl red">내가 낸 돈</div>
+      <div class="roi-big red">$1,500</div>
+    </div>
+    <div class="roi-arrow">
+      <div class="roi-arr">→</div>
+      <div class="roi-pct">+87%</div>
+    </div>
+    <div class="roi-side right">
+      <div class="roi-lbl green">돌아온 리워드</div>
+      <div class="roi-big green">$2,800</div>
+    </div>
+  </div>
+</div>
+
+<div class="result-banner fade-in">
+  <div class="main">🎉 $1,500 냈더니 $2,800이 돌아왔습니다</div>
+  <div class="sub">크루즈 예약 후에도 리워드 포인트가 남아 다음 크루즈 예약도 가능합니다</div>
+</div>
+
+<!-- ═══ QUOTE ═══ -->
+<div class="quote-box fade-in">
+  <div class="q">"여행 가고 싶은데 돈이 문제지…<br>매달 <em>$250씩만</em> 내면<br>둘이서 떠나는 크루즈가 된다고?"</div>
+  <div class="name">— 처음엔 나현명 씨도 반신반의했습니다</div>
+</div>
+
+<!-- ═══ 섹션 0 ═══ -->
+<div class="sec fade-in"><div class="n">0</div>리워드는 왜 2배로 쌓일까?</div>
+<div class="card fade-in">
+  <div class="rs-row">
+    <div class="rs-ic">💳</div>
+    <div class="rs-body"><div class="rs-lbl">매달 납입금</div><div class="rs-val">$250</div></div>
+    <div class="rs-note">구독 월납입</div>
+  </div>
+  <div class="rs-row">
+    <div class="rs-ic">✨</div>
+    <div class="rs-body"><div class="rs-lbl">플랫폼 리워드 적립</div><div class="rs-val" style="color:var(--teal);">× 2배</div></div>
+    <div class="rs-note">납입금의 2배 적립</div>
+  </div>
+  <div class="rs-row">
+    <div class="rs-ic">🏆</div>
+    <div class="rs-body"><div class="rs-lbl">내 리워드 잔액</div><div class="rs-val" style="color:var(--gold);">$500</div></div>
+    <div class="rs-note">매달 쌓임</div>
+  </div>
+  <div class="rs-tip">
+    플랫폼은 <strong>글로벌 크루즈사와의 전략적 파트너십</strong>을 통해 우수한 조건으로 객실을 확보합니다.<br><br>
+    이로 인해 발생하는 혜택을 구독자에게 <strong>'리워드 형태'로 다시 제공</strong>하는 구조입니다.
+  </div>
+</div>
+
+<!-- ═══ 섹션 1 ═══ -->
+<div class="sec fade-in"><div class="n">1</div>5개월 납입 &amp; 리워드 적립</div>
+<div class="card fade-in" style="padding:14px 20px;">
+  <div class="month-row">
+    <div class="dot-col"><div class="mdot coral"></div><div class="mline"></div></div>
+    <div class="month-info">
+      <div class="m-num">1개월차</div>
+      <div class="m-paid">$500 <span class="mbadge mbadge-coral">활성화비 포함</span></div>
+    </div>
+    <div class="m-reward-col"><div class="m-rlbl">적립</div><div class="m-rval teal">$800</div></div>
+  </div>
+  <div class="month-row">
+    <div class="dot-col"><div class="mdot"></div><div class="mline"></div></div>
+    <div class="month-info"><div class="m-num">2개월차</div><div class="m-paid">$250</div></div>
+    <div class="m-reward-col"><div class="m-rlbl">적립</div><div class="m-rval">$500</div></div>
+  </div>
+  <div class="month-row">
+    <div class="dot-col"><div class="mdot"></div><div class="mline"></div></div>
+    <div class="month-info"><div class="m-num">3개월차</div><div class="m-paid">$250</div></div>
+    <div class="m-reward-col"><div class="m-rlbl">적립</div><div class="m-rval">$500</div></div>
+  </div>
+  <div class="month-row">
+    <div class="dot-col"><div class="mdot"></div><div class="mline"></div></div>
+    <div class="month-info"><div class="m-num">4개월차</div><div class="m-paid">$250</div></div>
+    <div class="m-reward-col"><div class="m-rlbl">적립</div><div class="m-rval">$500</div></div>
+  </div>
+  <div class="month-row" style="border-bottom:none;padding-bottom:0;">
+    <div class="dot-col"><div class="mdot gold"></div></div>
+    <div class="month-info">
+      <div class="m-num">5개월차</div>
+      <div class="m-paid">$250 <span class="mbadge mbadge-gold">🎉 완성!</span></div>
+    </div>
+    <div class="m-reward-col"><div class="m-rlbl">적립</div><div class="m-rval">$500</div></div>
+  </div>
+</div>
+
+<!-- 누적 바 -->
+<div class="card fade-in">
+  <div class="cum-title">📊 누적 리워드 현황</div>
+  <div class="bar-row">
+    <div class="bar-mo">1개월</div>
+    <div class="bar-track"><div class="bar-fill" style="width:28.6%">$800</div></div>
+    <div class="bar-right"><div class="bar-usd">$800</div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-mo">2개월</div>
+    <div class="bar-track"><div class="bar-fill" style="width:46.4%">$1,300</div></div>
+    <div class="bar-right"><div class="bar-usd">$1,300</div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-mo">3개월</div>
+    <div class="bar-track"><div class="bar-fill" style="width:64.3%">$1,800</div></div>
+    <div class="bar-right"><div class="bar-usd">$1,800</div></div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-mo">4개월</div>
+    <div class="bar-track"><div class="bar-fill" style="width:82.1%">$2,300</div></div>
+    <div class="bar-right"><div class="bar-usd">$2,300</div></div>
+  </div>
+  <div class="bar-row" style="margin-bottom:0;">
+    <div class="bar-mo">5개월</div>
+    <div class="bar-track">
+      <div class="bar-fill last" style="width:100%;justify-content:center;font-size:11px;font-weight:900;">🏆 $2,800</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 섹션 2 ═══ -->
+<div class="sec fade-in"><div class="n">2</div>두 가지 여행 방식</div>
+
+<div class="hook-box fade-in">
+  <div class="hook-line">
+    매번 여행이 <strong>일회성 지출</strong>처럼 느껴진다면…<br>
+    비용이 반복될수록 <strong>부담이 쌓인다</strong>고 느낀다면…<br>
+    여행이 <span class="hl">가치로 쌓이길</span> 원한다면…
+  </div>
+  <div class="hook-bottom">지금, 여행을 대하는 방식을 바꾸는 사람들이 있습니다.</div>
+</div>
+
+<!-- 두 카드 비교 -->
+<div class="compare-grid fade-in">
+  <div class="cmp-card">
+    <div class="cmp-ic">🧳</div>
+    <div class="cmp-title dim">패키지 여행</div>
+    <div class="cmp-line">여행사가 대신 예약<br>옵션·투어 포함<br>수수료 포함 구조<br>일정 자유도 낮음</div>
+    <div class="cmp-foot-txt">비용: 크루즈+투어+수수료 일괄 청구</div>
+  </div>
+  <div class="cmp-card good">
+    <div class="cmp-ic">🛳️</div>
+    <div class="cmp-title bright">리워드 여행</div>
+    <div class="cmp-line" style="color:var(--text2);">내가 직접 선택<br>리워드가 쌓임<br>반복할수록 유리<br>자유여행 그대로</div>
+    <div class="cmp-foot-txt hl">납입 → 리워드 적립 → 크루즈 직접 예약</div>
+  </div>
+</div>
+
+<div class="why-box fade-in">
+  <div class="why-title">왜 비용 구조가 다를까요?</div>
+  <div class="why-body">
+    여행사는 기획·운영·서비스가 포함된 구조입니다.<br>
+    플랫폼은 <strong style="color:var(--text);">글로벌 파트너십 기반의 리워드 시스템</strong>으로 비용 구조 자체가 다릅니다.
+  </div>
+  <div class="why-note">
+    플랫폼은 글로벌 크루즈사와의 전략적 파트너십을 통해 우수한 조건으로 객실을 확보하고, 그 혜택을 구독자에게 <strong>리워드 형태</strong>로 다시 제공합니다.
+  </div>
+</div>
+
+<div class="choice-box fade-in">
+  <div class="choice-title">나는 어떤 여행자일까요?</div>
+  <div class="choice-item dim">
+    🧳 <strong style="color:rgba(255,255,255,0.5);">"편하게 맡기고 싶다"</strong>
+    <div class="sub">→ 패키지 여행이 맞습니다. 단, 수수료·옵션 비용이 포함됩니다</div>
+  </div>
+  <div class="choice-item hl">
+    🛳️ <strong style="color:var(--teal);">"더 자주, 더 스마트하게 여행하고 싶다"</strong>
+    <div class="sub">→ 리워드 플랫폼이 맞습니다. 여행할수록 가치가 쌓입니다</div>
+  </div>
+</div>
+
+<div class="ref-box fade-in">
+  <div class="ref-title">📊 참고 예시 — 나현명 씨의 경우</div>
+  <div class="ref-line">
+    5개월 멤버십 납입: <strong>$1,500</strong><br>
+    적립된 리워드: <strong>$2,800</strong><br>
+    지중해 크루즈 2인 결제: <strong>$2,700</strong><br>
+    잔여 리워드: <strong>$100 이월</strong>
+  </div>
+  <div class="ref-note">※ 이해를 돕기 위한 예상 플랜입니다. 실제 조건은 플랫폼 정책에 따라 다를 수 있습니다.</div>
+</div>
+
+<!-- ═══ 섹션 3 ═══ -->
+<div class="sec fade-in"><div class="n">3</div>리워드로 크루즈 예약하기</div>
+<div class="bk-card fade-in">
+  <div class="bk-top">
+    <div class="bk-name">🌏 지중해 크루즈 인사이드 객실</div>
+    <div class="bk-sub">📅 내년 4월 출발 · 둘이서 떠나는 크루즈</div>
+  </div>
+
+  <span class="bk-method-label">💡 리워드 사용 방법 — 3가지 선택</span>
+
+  <div class="method-box m1">
+    <div class="method-tag tag-teal">방법 1</div>
+    <div class="method-title teal">올 리워드 사용</div>
+    <div class="method-body">
+      최대 <strong>50% 리워드 달러 차감</strong> + 나머지도 포인트로 결제<br>
+      <span style="color:var(--text3);">나머지 금액: 2 리워드 포인트 = $1</span>
+    </div>
+    <div class="method-note note-teal">
+      📌 예시: <strong>$1,800 객실</strong>일 때<br>
+      ① 50% 리워드 달러 차감 → <strong>$900 차감</strong> (900 리워드)<br>
+      ② 나머지 $900 → <strong>1,800 RP</strong>로 결제 (2RP=$1)<br>
+      <strong>→ 총 2,700 RP로 $1,800 전액 결제 가능</strong>
+    </div>
+  </div>
+
+  <div class="method-box m2">
+    <div class="method-tag tag-gold">방법 2</div>
+    <div class="method-title gold">리워드 + 카드 혼합 결제</div>
+    <div class="method-body">
+      리워드로 <strong>최대 50% 할인</strong> 적용 후 나머지는 <strong>카드로 결제</strong>
+    </div>
+    <div class="method-note note-gold">
+      📌 예시: <strong>$1,800 객실</strong>일 때<br>
+      ① 리워드 50% 차감 → <strong>$900 (900 리워드)</strong><br>
+      ② 나머지 → <strong>카드 $900 결제</strong>
+    </div>
+  </div>
+
+  <div class="method-box m3">
+    <div class="method-tag tag-green">방법 3</div>
+    <div class="method-title green">다음 크루즈 기본 할인</div>
+    <div class="method-body">
+      다른 크루즈 예약이 이미 있을 때 <strong>기본 17% 할인</strong> 자동 적용
+    </div>
+    <div class="method-note note-green">
+      📌 예약이 쌓일수록<br>→ 다음 여행 비용이 계속 줄어듭니다
+    </div>
+  </div>
+
+  <div class="bk-total">
+    <div>
+      <div class="lbl">🎉 나현명 씨 최종 결제</div>
+      <div class="sub">리워드 $2,800으로 $2,700 전액 결제</div>
+      <div class="sub2">잔여 리워드 $100 자동 이월</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:11px;color:rgba(78,234,138,0.4);text-decoration:line-through;margin-bottom:2px;">$2,700</div>
+      <div class="amt-zero">$0</div>
+      <div class="amt-note">추가 결제 없음 ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 섹션 4 ═══ -->
+<div class="sec fade-in"><div class="n">4</div>남은 리워드 $100 활용법</div>
+<div class="rem-hi fade-in">
+  <div class="ic">💰</div>
+  <div>
+    <div class="lbl">잔여 리워드</div>
+    <div class="val">$100</div>
+    <div class="val-sub">만료 없이 자동 이월</div>
+    <div class="desc">크루즈 예약 후에도 리워드가 남아<br>다음 크루즈 예약도 가능합니다</div>
+  </div>
+</div>
+<div class="use-item fade-in"><span class="ic">🚢</span><div><div class="main">다음 크루즈 예약</div><div class="sub">지중해, 카리브해 등 적용 가능</div></div></div>
+<div class="use-item fade-in"><span class="ic">🛏️</span><div><div class="main">객실 업그레이드</div><div class="sub">인사이드 → 발코니 객실로 업그레이드</div></div></div>
+<div class="use-item fade-in"><span class="ic">🍽️</span><div><div class="main">크루즈 부대시설</div><div class="sub">식음료, 스파, 액티비티 패키지</div></div></div>
+<div class="use-item fade-in"><span class="ic">✈️</span><div><div class="main">항공 + 호텔 연계</div><div class="sub">출발지 항공 · 전후 숙박 패키지</div></div></div>
+
+<!-- ═══ 환율 계산기 ═══ -->
+<div class="sec fade-in"><div class="n">💱</div>내 여행 비용 직접 계산해보기</div>
+<div class="calc-card fade-in">
+  <div class="calc-head">금액을 직접 입력해보세요</div>
+  <div class="calc-sub">달러 입력 → 원화 자동 환산 · 하루 비용 자동 계산</div>
+
+  <div class="calc-input-grid">
+    <div class="calc-input-box">
+      <div class="calc-input-label">💱 현재 환율</div>
+      <div class="calc-input-row">
+        <span class="calc-input-prefix">$1=</span>
+        <input id="rateInput" type="number" value="1450" min="1000" max="2000" class="calc-field" oninput="calcAll()">
+        <span class="calc-input-suffix">원</span>
+      </div>
+    </div>
+    <div class="calc-input-box">
+      <div class="calc-input-label">🗓️ 여행 일수</div>
+      <div class="calc-input-row">
+        <input id="daysInput" type="number" value="7" min="1" max="30" class="calc-field" style="width:55px;" oninput="calcAll()">
+        <span class="calc-input-suffix">박</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 일반 여행사 -->
+  <div class="calc-section-title red">🌐 일반 여행사 예상 비용 (2인 기준)</div>
+  <div class="calc-row">
+    <span class="calc-row-label">🚢 크루즈 객실</span>
+    <div class="calc-row-right">
+      <span class="calc-prefix">$</span>
+      <input id="n_cruise" type="number" value="5500" min="0" class="calc-row-input red" oninput="calcAll()">
+      <span class="calc-krw" id="n_cruise_krw"></span>
+    </div>
+  </div>
+  <div class="calc-row">
+    <span class="calc-row-label">✈️ 항공권</span>
+    <div class="calc-row-right">
+      <span class="calc-prefix">$</span>
+      <input id="n_air" type="number" value="2500" min="0" class="calc-row-input red" oninput="calcAll()">
+      <span class="calc-krw" id="n_air_krw"></span>
+    </div>
+  </div>
+  <div class="calc-row">
+    <span class="calc-row-label">🗺️ 지상비·옵션</span>
+    <div class="calc-row-right">
+      <span class="calc-prefix">$</span>
+      <input id="n_land" type="number" value="1500" min="0" class="calc-row-input red" oninput="calcAll()">
+      <span class="calc-krw" id="n_land_krw"></span>
+    </div>
+  </div>
+  <div class="calc-total red">
+    <span class="calc-total-label red">일반 총 비용</span>
+    <div class="calc-total-right">
+      <div class="calc-total-usd red" id="n_total_usd">-</div>
+      <div class="calc-total-krw red" id="n_total_krw">-</div>
+    </div>
+  </div>
+
+  <div class="calc-divider">⬇️</div>
+
+  <!-- 플랫폼 -->
+  <div class="calc-section-title teal">🛳️ 크루즈 직구 플랫폼</div>
+  <div class="calc-row">
+    <span class="calc-row-label">🚢 크루즈 (리워드)</span>
+    <div class="calc-row-right">
+      <span class="calc-prefix">$</span>
+      <input id="p_cruise" type="number" value="0" min="0" class="calc-row-input teal" oninput="calcAll()">
+      <span class="calc-krw" id="p_cruise_krw"></span>
+    </div>
+  </div>
+  <div class="calc-row">
+    <span class="calc-row-label">✈️ 항공권</span>
+    <div class="calc-row-right">
+      <span class="calc-prefix">$</span>
+      <input id="p_air" type="number" value="2500" min="0" class="calc-row-input teal" oninput="calcAll()">
+      <span class="calc-krw" id="p_air_krw"></span>
+    </div>
+  </div>
+  <div class="calc-row">
+    <span class="calc-row-label">🗺️ 지상비·옵션</span>
+    <div class="calc-row-right">
+      <span class="calc-prefix">$</span>
+      <input id="p_land" type="number" value="500" min="0" class="calc-row-input teal" oninput="calcAll()">
+      <span class="calc-krw" id="p_land_krw"></span>
+    </div>
+  </div>
+  <div class="calc-total teal">
+    <span class="calc-total-label teal">플랫폼 총 비용</span>
+    <div class="calc-total-right">
+      <div class="calc-total-usd teal" id="p_total_usd">-</div>
+      <div class="calc-total-krw teal" id="p_total_krw">-</div>
+      <div class="calc-per-day" id="p_per_day"></div>
+    </div>
+  </div>
+
+  <!-- 하루 비용 하이라이트 -->
+  <div class="highlight-banner" style="margin-top:14px;">
+    <div class="highlight-label">🌟 플랫폼 기준 · 하루 여행 비용</div>
+    <div class="highlight-val" id="highlight_per_day">-</div>
+    <div class="highlight-sub" id="highlight_per_day_krw">환율과 일수를 입력하면 자동 계산됩니다</div>
+    <div class="highlight-compare" id="highlight_compare"></div>
+  </div>
+
+  <!-- 절약 금액 -->
+  <div class="save-banner">
+    <div class="save-title">🎉 절약 금액</div>
+    <div class="save-row">
+      <div>
+        <div class="save-label">일반 대비 절약</div>
+        <div class="save-val" id="save_usd">-</div>
+      </div>
+      <div style="text-align:right;">
+        <div class="save-label">한화 환산</div>
+        <div class="save-val" id="save_krw">-</div>
+        <div class="save-pct" id="save_pct">-</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-note">※ 이해를 돕기 위한 예상 금액입니다. 실제 비용은 시기·조건에 따라 다를 수 있습니다.</div>
+</div>
+
+<!-- ═══ 장점 섹션 ═══ -->
+<div class="sec fade-in"><div class="n">✨</div>이런 분께 딱 맞습니다</div>
+<div class="adv-card fade-in">
+  <div class="adv-head">
+    <div class="adv-head-title">크루즈 직구 플랫폼만의 7가지 장점</div>
+    <div class="adv-head-sub">패키지 여행에서는 누릴 수 없는 것들</div>
+  </div>
+  <div class="adv-item"><div class="adv-ic">🛏️</div><div><div class="adv-title">내가 원하는 방을 직접 고른다</div><div class="adv-desc">인사이드·오션뷰·발코니·스위트까지 직접 선택하고 직접 예약</div></div></div>
+  <div class="adv-item"><div class="adv-ic">📅</div><div><div class="adv-title">내가 원하는 날짜에 떠난다</div><div class="adv-desc">정해진 일정에 맞추지 않아도 됩니다. 내 스케줄이 기준입니다</div></div></div>
+  <div class="adv-item"><div class="adv-ic">💰</div><div><div class="adv-title">일반 유통가보다 저렴하게</div><div class="adv-desc">글로벌 파트너십으로 확보한 가격. 리워드 적용 시 추가 혜택</div></div></div>
+  <div class="adv-item"><div class="adv-ic">🌍</div><div><div class="adv-title">전 세계 어디든 떠날 수 있다</div><div class="adv-desc">지중해·카리브해·알래스카·아시아. 원하는 항로를 자유롭게 선택</div></div></div>
+  <div class="adv-item"><div class="adv-ic">👥</div><div><div class="adv-title">여행 정보를 나누는 커뮤니티</div><div class="adv-desc">같은 경험을 가진 멤버들과 연결. 실제 후기·팁·정보 공유</div></div></div>
+  <div class="adv-item"><div class="adv-ic">📆</div><div><div class="adv-title">매달 조금씩, 부담 없이</div><div class="adv-desc">월 $250씩 나눠내는 구조. 한 번에 목돈이 나가지 않습니다</div></div></div>
+  <div class="adv-item"><div class="adv-ic">🔓</div><div><div class="adv-title">크루즈 다녀온 후 장기 계약 없음</div><div class="adv-desc">여행 후 부담 없이 자유롭게. 원할 때 다시 이용하면 됩니다</div></div></div>
+</div>
+
+<!-- ═══ 섹션 5 ═══ -->
+<div class="sec fade-in"><div class="n">5</div>나도 나현명 씨처럼 시작하려면?</div>
+<div class="steps-card fade-in">
+  <div class="step-item">
+    <div class="step-left"><div class="step-num">1</div><div class="step-vline"></div></div>
+    <div class="step-body">
+      <div class="step-title">📋 플랫폼 가입 신청</div>
+      <div class="step-desc">온라인 신청서 작성 · 기본 정보 입력 (5분 완료)</div>
+    </div>
+  </div>
+  <div class="step-item">
+    <div class="step-left"><div class="step-num">2</div><div class="step-vline"></div></div>
+    <div class="step-body">
+      <div class="step-title">💳 활성화비 납입</div>
+      <div class="step-desc">첫 달 $250 + 활성화비 $250 = 총 $500<br>→ 첫 달 리워드 $800 즉시 적립</div>
+    </div>
+  </div>
+  <div class="step-item">
+    <div class="step-left"><div class="step-num">3</div><div class="step-vline"></div></div>
+    <div class="step-body">
+      <div class="step-title">📅 월 구독 시작</div>
+      <div class="step-desc">2개월차부터 매달 $250 납입<br>→ 매달 $500 리워드 자동 적립</div>
+    </div>
+  </div>
+  <div class="step-item">
+    <div class="step-left"><div class="step-num">4</div></div>
+    <div class="step-body">
+      <div class="step-title">🎉 크루즈 예약!</div>
+      <div class="step-desc">5개월 후 리워드 $2,800으로<br>둘이서, 가족과, 친구와 크루즈 예약</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CTA ═══ -->
+<div class="sec fade-in"><div class="n">🌐</div>크루즈 직구 할인 예약 사이트</div>
+<div class="cta-card fade-in">
+  <div class="cta-label">CRUISE DIRECT BOOKING</div>
+  <div class="cta-title">크루즈 직구 할인 예약 사이트</div>
+  <div class="cta-desc">
+    이 페이지가 도움이 됐다면<br>
+    <strong style="color:#fff;">주변에 공유해주세요 🙌</strong><br>
+    아래 링크로 직접 가입하고 리워드 적립을 시작할 수 있어요.
+  </div>
+  <a href="https://bella1004.incruises.com/signup" target="_blank" class="cta-btn">🛳️ 지금 바로 가입하기</a>
+  <div class="cta-url">bella1004.incruises.com/signup</div>
+</div>
+
+<!-- 면책 -->
+<div class="footer-note fade-in">
+  📌 본 자료는 <strong>이해를 돕기 위한 예상 플랜</strong>입니다.<br>
+  실제 리워드 적립 및 예약 조건은 플랫폼 정책에 따라 다를 수 있습니다.
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ─── 계산기 ─── */
+function fmtM(n){const m=Math.round(n/10000);return m.toLocaleString()+'만원';}
+function fmtUSD(n){return '$'+Math.round(n).toLocaleString();}
+function st(id,txt){const el=document.getElementById(id);if(el)el.textContent=txt;}
+function calcAll(){
+  const rate=parseFloat(document.getElementById('rateInput').value)||1450;
+  const days=parseInt(document.getElementById('daysInput').value)||7;
+  const nC=parseFloat(document.getElementById('n_cruise').value)||0;
+  const nA=parseFloat(document.getElementById('n_air').value)||0;
+  const nL=parseFloat(document.getElementById('n_land').value)||0;
+  const pC=parseFloat(document.getElementById('p_cruise').value)||0;
+  const pA=parseFloat(document.getElementById('p_air').value)||0;
+  const pL=parseFloat(document.getElementById('p_land').value)||0;
+  const nT=nC+nA+nL; const pT=pC+pA+pL;
+  const save=nT-pT; const pct=nT>0?Math.round((save/nT)*100):0;
+  const nPd=days>0?nT/days:0; const pPd=days>0?pT/days:0;
+  const sk=(id,usd)=>{const el=document.getElementById(id);if(el&&usd>0)el.textContent='약 '+fmtM(usd*rate);else if(el)el.textContent='';};
+  sk('n_cruise_krw',nC);sk('n_air_krw',nA);sk('n_land_krw',nL);
+  sk('p_cruise_krw',pC);sk('p_air_krw',pA);sk('p_land_krw',pL);
+  st('n_total_usd',fmtUSD(nT));
+  st('n_total_krw','약 '+fmtM(nT*rate));
+  st('p_total_usd',fmtUSD(pT));
+  st('p_total_krw','약 '+fmtM(pT*rate));
+  st('p_per_day','하루 '+fmtUSD(pPd)+' · 약 '+fmtM(pPd*rate));
+  st('highlight_per_day',fmtUSD(pPd)+' / 1일');
+  st('highlight_per_day_krw','약 '+fmtM(pPd*rate)+' / 하루 · '+days+'박 기준');
+  st('highlight_compare','일반 여행사 하루 '+fmtUSD(nPd)+' 대비');
+  st('save_usd',fmtUSD(save)+' 절약');
+  st('save_krw','약 '+fmtM(save*rate));
+  st('save_pct','절약률 약 '+pct+'%');
+}
+window.onload=()=>{calcAll();initFadeIn();};
+
+/* ─── 스크롤 페이드인 ─── */
+function initFadeIn(){
+  const els=document.querySelectorAll('.fade-in');
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.08});
+  els.forEach(el=>obs.observe(el));
+}
+</script>
+</body>
+</html>
